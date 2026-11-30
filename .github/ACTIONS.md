@@ -18,12 +18,12 @@ This project pins all GitHub Actions to specific commit SHAs instead of version 
 
 | Action | Current Pin | Tag | Reference |
 |--------|------------|-----|-----------|
-| `actions/checkout` | `692973e3d937d1030713307d8687abf281ec727ff` | v7.0.0 | https://github.com/actions/checkout/releases/tag/v7 |
-| `actions/setup-dotnet` | `7c38516edbab02aae72b6e2e1a8f1ca7fdff9d4c` | v6.1.0 | https://github.com/actions/setup-dotnet/releases/tag/v6 |
-| `actions/upload-artifact` | `3f99c92b98cfbb3fc6150195f4f823f49222ce2d6` | v7.0.4 | https://github.com/actions/upload-artifact/releases/tag/v7 |
-| `actions/download-artifact` | `fa0a91b85d4f404e444e00e005971372dc801d16` | v8.1.8 | https://github.com/actions/download-artifact/releases/tag/v8 |
-| `docker/setup-buildx-action` | `c47758b519c27c63412b4a59ff548cfeea00c133` | v4.0.1 | https://github.com/docker/setup-buildx-action/releases/tag/v4 |
-| `docker/build-push-action` | `94f8f8c2eec4bc3f1d7bc1790e83ee72821458d8` | v7.0.1 | https://github.com/docker/build-push-action/releases/tag/v7 |
+| `actions/checkout` | `3d3c42e5aac5ba805825da76410c181273ba90b1` | v7.0.1 | https://github.com/actions/checkout/releases/tag/v7 |
+| `actions/setup-dotnet` | `0f4a354dd5547a28c70b7853dbd95d5b67886e73` | v6.1.0 | https://github.com/actions/setup-dotnet/releases/tag/v6 |
+| `actions/upload-artifact` | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | v7.0.2 | https://github.com/actions/upload-artifact/releases/tag/v7 |
+| `actions/download-artifact` | `9000827ccba6bdab643e8b6fd33ac0654aef8333` | v8.0.2 | https://github.com/actions/download-artifact/releases/tag/v8 |
+| `docker/setup-buildx-action` | `f87e5991a6d7451dcb8d9637bfbc97413f497069` | v4.4.1 | https://github.com/docker/setup-buildx-action/releases/tag/v4 |
+| `docker/build-push-action` | `c3c9e263c25d99ce0380d002d59b67737d91b0dc` | v7.4.0 | https://github.com/docker/build-push-action/releases/tag/v7 |
 
 ## Updating Actions
 
@@ -39,7 +39,7 @@ When updating a GitHub Action to a newer version:
 ### Example Update
 ```yaml
 # Old
-uses: actions/checkout@692973e3d937d1030713307d8687abf281ec727ff # v7.0.0
+uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
 # New (after checking v7.1.0 release)
 uses: actions/checkout@abc123def456789abc123def456789abc123def4 # v7.1.0
