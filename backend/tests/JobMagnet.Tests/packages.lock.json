@@ -31,9 +31,9 @@
       },
       "xunit.runner.visualstudio": {
         "type": "Direct",
-        "requested": "[4.0.1, )",
-        "resolved": "4.0.1",
-        "contentHash": "8CoAaZkniVekR1ycJyxn+hOz+6ZQCDPcoIsIs6ujd4WyFcBMlxGNU15Qb8Uxd4iO4UmOuETb0M6vzBbwX/mfLA=="
+        "requested": "[4.0.2, )",
+        "resolved": "4.0.2",
+        "contentHash": "zRaPcOvd5MTEJlYqRVf4J3zgr2yNL/QDUV13hNJAumjHOwEXvAnSBqSoWTkILdFXbWyQ+VJki7eTWoLJwv5AhQ=="
       },
       "Microsoft.Bcl.Cryptography": {
         "type": "Transitive",
@@ -371,7 +371,7 @@
       "jobmagnet.matching": {
         "type": "Project",
         "dependencies": {
-          "Anthropic": "[13.14.0, )",
+          "Anthropic": "[13.17.0, )",
           "JobMagnet.Data": "[1.0.0, )",
           "Microsoft.Extensions.Options.ConfigurationExtensions": "[11.0.0, )"
         }
@@ -379,7 +379,7 @@
       "jobmagnet.scrapers": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.11.0, )",
+          "AngleSharp": "[1.11.1, )",
           "JobMagnet.Data": "[1.0.0, )",
           "Microsoft.Extensions.Http": "[11.0.0, )",
           "Microsoft.Extensions.Options.ConfigurationExtensions": "[11.0.0, )"
@@ -390,15 +390,15 @@
       },
       "AngleSharp": {
         "type": "CentralTransitive",
-        "requested": "[1.11.0, )",
-        "resolved": "1.11.0",
-        "contentHash": "1wEWfvt74q9RNAgWYLC9lfS1rT/CNfFw2rvjLJTaZEKRJ3qf35iTbwjH15VTQDwv48CjekHQIcVbxuD/GSiWcQ=="
+        "requested": "[1.11.1, )",
+        "resolved": "1.11.1",
+        "contentHash": "BskcFc5NYE33WUoUQyL3xOimeaWRlkV7pSdEfgVal20l9qoS/L1dwDBxug9nGVzWk7FF68HPtHWD6XgjrK1x3w=="
       },
       "Anthropic": {
         "type": "CentralTransitive",
-        "requested": "[13.14.0, )",
-        "resolved": "13.14.0",
-        "contentHash": "dphTzq4C8yJg4IhLDQDD0USK5bAiL+TGXHFl3FsebWjl9x5++wtv52fmETBWYQiEf2e2lo8CvwKx47JoF6m1Wg==",
+        "requested": "[13.17.0, )",
+        "resolved": "13.17.0",
+        "contentHash": "S0AyvHoeUPJMbibohpWA3Y5EM9twObh7TAm5T8EzE73bjX0/KaMXBUxv8knSqWcW+tgVDPa14lxJtBU5h7aG/A==",
         "dependencies": {
           "Microsoft.Extensions.AI.Abstractions": "10.5.1"
         }
