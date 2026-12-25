@@ -25,20 +25,29 @@ public partial class JobIngestionService(
 
         foreach (var source in sources)
         {
-            try
-            {
-                var scraped = await source.FetchAsync(cancellationToken).ConfigureAwait(false);
-                totalNew += await UpsertAsync(scraped, cancellationToken).ConfigureAwait(false);
-            }
-            catch (HttpRequestException ex)
-            {
-                // One broken site must not stop ingestion from the others.
-                LogScrapeFailed(logger, ex, source.Name);
-            }
+            totalNew += await IngestSourceAsync(source, cancellationToken).ConfigureAwait(false);
         }
 
         await DeactivateStaleAsync(cancellationToken).ConfigureAwait(false);
         return totalNew;
+    }
+
+    public async Task<int> IngestSourceAsync(IJobSource source, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var scraped = await source.FetchAsync(cancellationToken).ConfigureAwait(false);
+            return await UpsertAsync(scraped, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            // One broken site (down, timing out or with a changed layout) must not stop ingestion from the others.
+            LogScrapeFailed(logger, ex, source.Name);
+
+            // Otherwise rows that failed to save would be retried, and fail again, with the next source.
+            db.ChangeTracker.Clear();
+            return 0;
+        }
     }
 
     public async Task<int> UpsertAsync(IReadOnlyList<ScrapedJob> scraped, CancellationToken cancellationToken)

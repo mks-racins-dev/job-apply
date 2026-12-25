@@ -11,5 +11,8 @@ public class MatchingOptions
 
     public int NotifyThreshold { get; set; } = 70;
 
+    // Jobs Claude declines, skips or answers unreadably are paid for each time, so stop asking after this many tries.
+    public int MaxScoringAttempts { get; set; } = 3;
+
     public TimeSpan RunInterval { get; set; } = TimeSpan.FromMinutes(5);
 }
