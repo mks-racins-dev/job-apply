@@ -13,13 +13,24 @@ public partial class MatchingBackgroundService(
     [LoggerMessage(Level = LogLevel.Information, Message = "Matching finished: {StrongMatches} strong matches")]
     private static partial void LogMatchingFinished(ILogger logger, int strongMatches);
 
+    [LoggerMessage(Level = LogLevel.Error, Message = "Matching run failed, trying again on the next run")]
+    private static partial void LogRunFailed(ILogger logger, Exception exception);
+
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         using var timer = new PeriodicTimer(options.Value.RunInterval);
 
         do
         {
-            await RunOnceAsync(stoppingToken);
+            try
+            {
+                await RunOnceAsync(stoppingToken);
+            }
+            catch (Exception ex) when (!stoppingToken.IsCancellationRequested)
+            {
+                // An unhandled exception here would stop the whole worker, including the other service.
+                LogRunFailed(logger, ex);
+            }
         }
         while (await timer.WaitForNextTickAsync(stoppingToken));
     }

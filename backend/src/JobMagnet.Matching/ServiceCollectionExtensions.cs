@@ -15,6 +15,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton(_ => new AnthropicClient());
         services.AddSingleton<IClaudeJsonClient, ClaudeJsonClient>();
         services.Configure<MatchingOptions>(configuration.GetSection(MatchingOptions.SectionName));
+        services.AddSingleton<ScoringAttempts>();
         services.AddScoped<JobScorer>();
         services.AddScoped<MatchingService>();
         return services;
